@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="เว็บคำนวณต้นทุนขนมไทยต่อสูตร ต่อชิ้น และต่อกล่อง พร้อมช่วยตั้งราคาขายไม่ให้ขาดทุน"
+    />
+    <title>ขายขนมไม่เดา | คำนวณต้นทุนขนมไทย</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="เมนูหลัก">
+        <a class="brand" href="#top" aria-label="ขายขนมไม่เดา">
+          <span class="brand-mark">฿</span>
+          <span>ขายขนมไม่เดา</span>
+        </a>
+        <a class="nav-link" href="#calculator">เริ่มคำนวณ</a>
+      </nav>
+
+      <section class="hero-content" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">เครื่องมือฟรีสำหรับคนเริ่มขายขนมไทย</p>
+          <h1>รู้ต้นทุนก่อนขาย ตั้งราคาได้มั่นใจกว่าเดิม</h1>
+          <p>
+            คำนวณต้นทุนวัตถุดิบ ต้นทุนอื่น ๆ ราคาต่อชิ้น และราคาต่อกล่อง
+            พร้อมจำราคาวัตถุดิบที่คุณเคยกรอกไว้ในเครื่องเดิม
+          </p>
+          <a class="primary-action" href="#calculator">คำนวณต้นทุนตอนนี้</a>
+        </div>
+        <div class="hero-panel" aria-label="ตัวอย่างผลลัพธ์">
+          <span>ตัวอย่าง</span>
+          <strong>ขนมชั้น 40 ชิ้น</strong>
+          <div class="mini-grid">
+            <p><b>ต้นทุนรวม</b> 320 บาท</p>
+            <p><b>ต้นทุน/ชิ้น</b> 8 บาท</p>
+            <p><b>กำไรที่ต้องการ</b> 50%</p>
+            <p><b>ราคาขาย</b> 12 บาท</p>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main id="calculator" class="app-shell">
+      <section class="intro-card">
+        <h2>เว็บนี้ใช้ทำอะไร</h2>
+        <p>
+          กรอกวัตถุดิบ ราคาซื้อ ปริมาณที่ซื้อมา และปริมาณที่ใช้จริง
+          ระบบจะคิดต้นทุนให้ทันที จากนั้นใส่จำนวนชิ้นและกำไรที่ต้องการ
+          เพื่อดูราคาขายแนะนำโดยไม่ต้องเดา
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="main-column">
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ขั้นที่ 1</p>
+                <h2>วัตถุดิบ</h2>
+              </div>
+              <button class="ghost-button" id="addIngredient" type="button">
+                + เพิ่มวัตถุดิบ
+              </button>
+            </div>
+
+            <datalist id="savedIngredients"></datalist>
+            <div class="mobile-scroll" aria-label="ตารางวัตถุดิบ">
+              <table class="cost-table">
+                <thead>
+                  <tr>
+                    <th>ชื่อ</th>
+                    <th>ใช้จริง</th>
+                    <th>หน่วย</th>
+                    <th>ราคาซื้อ</th>
+                    <th>ซื้อมา</th>
+                    <th>ต้นทุน</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="ingredientRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ขั้นที่ 2</p>
+                <h2>ต้นทุนอื่น ๆ</h2>
+              </div>
+              <button class="ghost-button" id="addOtherCost" type="button">
+                + เพิ่มต้นทุน
+              </button>
+            </div>
+
+            <div class="mobile-scroll" aria-label="ตารางต้นทุนอื่น">
+              <table class="cost-table simple-table">
+                <thead>
+                  <tr>
+                    <th>รายการ</th>
+                    <th>จำนวนเงิน</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="otherCostRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ขั้นที่ 3</p>
+                <h2>จำนวนและกำไร</h2>
+              </div>
+            </div>
+            <div class="input-grid">
+              <label>
+                จำนวนชิ้นที่ทำได้จากสูตรนี้
+                <input id="yieldCount" type="number" min="0" step="1" placeholder="เช่น 40" />
+              </label>
+              <label>
+                กำไรที่ต้องการ (%)
+                <input id="profitPercent" type="number" min="0" step="1" placeholder="เช่น 50" />
+              </label>
+              <label>
+                จำนวนชิ้นต่อกล่อง
+                <input id="piecesPerBox" type="number" min="0" step="1" placeholder="เช่น 4" />
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="summary-card" aria-label="สรุปผลคำนวณ">
+          <div class="summary-header">
+            <p class="section-kicker">ผลลัพธ์</p>
+            <h2>ราคาที่ควรขาย</h2>
+          </div>
+
+          <div class="result-list">
+            <div class="result-item">
+              <span>ต้นทุนวัตถุดิบ</span>
+              <strong id="ingredientTotal">0.00 บาท</strong>
+            </div>
+            <div class="result-item">
+              <span>ต้นทุนอื่น ๆ</span>
+              <strong id="otherTotal">0.00 บาท</strong>
+            </div>
+            <div class="result-item total">
+              <span>ต้นทุนรวม</span>
+              <strong id="grandTotal">0.00 บาท</strong>
+            </div>
+            <div class="result-item">
+              <span>ต้นทุนต่อชิ้น</span>
+              <strong id="costPerPiece">0.00 บาท</strong>
+            </div>
+            <div class="result-item highlight">
+              <span>ราคาขายแนะนำต่อชิ้น</span>
+              <strong id="salePerPiece">0.00 บาท</strong>
+            </div>
+            <div class="result-item">
+              <span>ต้นทุนต่อกล่อง</span>
+              <strong id="costPerBox">0.00 บาท</strong>
+            </div>
+            <div class="result-item highlight">
+              <span>ราคาขายแนะนำต่อกล่อง</span>
+              <strong id="salePerBox">0.00 บาท</strong>
+            </div>
+          </div>
+
+          <p class="helper-text" id="pricingHint">
+            ใส่จำนวนชิ้นที่ทำได้และกำไรที่ต้องการ ระบบจะแนะนำราคาขายให้
+          </p>
+
+          <div class="action-stack">
+            <button class="danger-soft" id="clearCurrent" type="button">
+              ล้างรายการที่กำลังคำนวณ
+            </button>
+            <button class="danger-outline" id="clearSavedPrices" type="button">
+              ล้างราคาวัตถุดิบที่จำไว้
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>ข้อมูลราคาจะถูกเก็บเฉพาะใน browser เครื่องนี้ด้วย localStorage เท่านั้น</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
